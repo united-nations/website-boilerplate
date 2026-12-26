@@ -67,7 +67,10 @@ test("email link, keyboard entity choice, custom affiliation, logout and single-
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await page.getByLabel("Email address").fill(email);
   await page.getByRole("button", { name: "Send sign-in link" }).click();
-  await expect(page.getByRole("status")).toContainText("Check your email");
+  // Next.js shows its own status label in development, so match by text.
+  await expect(
+    page.getByRole("status").filter({ hasText: "Check your email" }),
+  ).toBeVisible();
   await expect.poll(() => messages.length).toBeGreaterThan(0);
   const token = messages
     .at(-1)!

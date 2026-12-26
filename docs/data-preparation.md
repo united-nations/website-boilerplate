@@ -11,7 +11,7 @@ uv sync
 uv run python python/data_prep.py
 ```
 
-The project requires Python 3.13 or newer; uv can download a compatible interpreter if needed. `uv sync` creates a local `.venv` and installs the locked Python dependencies, including pandas for CSV processing and ipykernel for optional notebooks. You do not need to activate `.venv` when using `uv run`.
+The project requires Python 3.14 or newer; uv can download a compatible interpreter if needed. `uv sync` creates a local `.venv` and installs the locked Python dependencies, including pandas for CSV processing and ipykernel for optional notebooks. You do not need to activate `.venv` when using `uv run`.
 
 The input is `data/example.csv`:
 
